@@ -1,0 +1,207 @@
+/**
+ * Adaptive Font Resizer Styles
+ * WCAG 2.1 AA compliant styles for font resizing controls
+ */
+
+/* CSS Custom Properties for configuration */
+:root {
+    --afr-font-size: 16px;
+    --afr-transition-duration: 300ms;
+    --afr-primary-color: #2271b1;
+    --afr-background-color: #ffffff;
+    --afr-text-color: #1e1e1e;
+    --afr-border-color: #cccccc;
+    --afr-focus-color: #135e96;
+    --afr-disabled-color: #6c757d;
+}
+
+/* Base font size for the entire site */
+html {
+    font-size: var(--afr-font-size);
+}
+
+/* Smooth transitions for font size changes */
+body,
+body * {
+    transition: font-size var(--afr-transition-duration) ease-in-out;
+}
+
+/* Controls container */
+.afr-controls {
+    position: fixed;
+    padding: 1rem;
+    background-color: var(--afr-background-color);
+    border: 1px solid var(--afr-border-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 999999;
+}
+
+/* Positioning classes */
+.afr-position-top-left {
+    top: 20px;
+    left: 20px;
+}
+
+.afr-position-top-right {
+    top: 20px;
+    right: 20px;
+}
+
+.afr-position-bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+.afr-position-bottom-right {
+    bottom: 20px;
+    right: 20px;
+}
+
+/* Button styles */
+.afr-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 12px;
+    margin: 0 4px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    font-weight: 600;
+    color: var(--afr-text-color);
+    background-color: var(--afr-background-color);
+    border: 2px solid var(--afr-primary-color);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.afr-controls button:hover {
+    background-color: var(--afr-primary-color);
+    color: var(--afr-background-color);
+}
+
+.afr-controls button:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--afr-focus-color);
+}
+
+.afr-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: var(--afr-disabled-color);
+}
+
+.afr-controls button:disabled:hover {
+    background-color: var(--afr-background-color);
+    color: var(--afr-text-color);
+}
+
+/* Slider styles */
+.afr-slider {
+    width: 200px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.afr-slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+    background-color: var(--afr-border-color);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.afr-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    margin-top: -8px;
+    background-color: var(--afr-primary-color);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    -webkit-appearance: none;
+    transition: transform 0.2s ease-in-out;
+}
+
+.afr-slider::-moz-range-track {
+    width: 100%;
+    height: 8px;
+    background-color: var(--afr-border-color);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.afr-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    background-color: var(--afr-primary-color);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+.afr-slider:hover::-webkit-slider-thumb,
+.afr-slider:hover::-moz-range-thumb {
+    transform: scale(1.1);
+}
+
+.afr-slider:focus {
+    outline: none;
+}
+
+.afr-slider:focus::-webkit-slider-thumb {
+    box-shadow: 0 0 0 2px var(--afr-focus-color);
+}
+
+.afr-slider:focus::-moz-range-thumb {
+    box-shadow: 0 0 0 2px var(--afr-focus-color);
+}
+
+/* Screen reader only text */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* High contrast mode styles */
+@media (forced-colors: active) {
+    .afr-controls button {
+        border: 2px solid currentColor;
+    }
+
+    .afr-slider::-webkit-slider-thumb,
+    .afr-slider::-moz-range-thumb {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .afr-controls {
+        --afr-background-color: #1e1e1e;
+        --afr-text-color: #ffffff;
+        --afr-border-color: #404040;
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    body,
+    body * {
+        transition: none !important;
+    }
+}
